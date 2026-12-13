@@ -52,13 +52,13 @@ describe('isLibraryCrowded', () => {
   const room = (id: string, occupied: number) =>
     createLibraryRoom({ id, name: id, total: 100, occupied, available: 100 - occupied });
 
-  it('제1·제2·HOLMZ 중 한 곳이라도 매우 혼잡이면 true', () => {
+  it('제1·제2·HOLMZ 중 한 곳이라도 점유율 50% 초과(혼잡·매우 혼잡)면 true', () => {
     expect(isLibraryCrowded([room('FIRST_READING_ROOM', 20), room('SECOND_READING_ROOM', 20), room('HOLMZ', 80)])).toBe(true);
-    expect(isLibraryCrowded([room('FIRST_READING_ROOM', 80), room('SECOND_READING_ROOM', 20), room('HOLMZ', 20)])).toBe(true);
+    expect(isLibraryCrowded([room('FIRST_READING_ROOM', 20), room('SECOND_READING_ROOM', 51), room('HOLMZ', 20)])).toBe(true);
   });
 
-  it('혼잡(매우 혼잡 아님)까지는 false', () => {
-    expect(isLibraryCrowded([room('FIRST_READING_ROOM', 67), room('SECOND_READING_ROOM', 60), room('HOLMZ', 60)])).toBe(false);
+  it('점유율 50% 이하(보통 이하)면 false', () => {
+    expect(isLibraryCrowded([room('FIRST_READING_ROOM', 50), room('SECOND_READING_ROOM', 40), room('HOLMZ', 33)])).toBe(false);
   });
 
   it('집중열람실은 매우 혼잡이어도 판정에서 뺀다', () => {
