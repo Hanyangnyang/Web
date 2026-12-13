@@ -10,6 +10,8 @@ import { isLibraryCrowded } from '../../../domain/entities/LibraryRoom.js';
 import { WeatherCard } from './WeatherCard.jsx';
 import { BannerCarousel } from './BannerCarousel.jsx';
 import { LibraryStatusCard } from './LibraryStatusCard.jsx';
+import { AcademicScheduleCard } from './AcademicScheduleCard.jsx';
+import { DUMMY_ACADEMIC_SCHEDULE } from './academicScheduleDummy.js';
 import { ClubSpotlightCard } from '../misc/ClubSpotlightCard.js';
 import { ErrorBoundary } from '../common/ErrorBoundary.jsx';
 import { CardFallback } from '../common/CardFallback.jsx';
@@ -104,6 +106,17 @@ export function PortalView({ isActive = true, onNavigateToTab }: PortalViewProps
             />
           </ErrorBoundary>
         )}
+
+        {/* 1.8. 학사일정 카드 — 누르면 기타탭 '학사 일정'과 같은 학사 캘린더 웹으로 이동. 지금은 더미 데이터 */}
+        <ErrorBoundary name="portal-academic-schedule">
+          <AcademicScheduleCard
+            schedule={DUMMY_ACADEMIC_SCHEDULE}
+            onClick={() => {
+              posthog?.capture('portal_academic_schedule_clicked');
+              window.open('https://www.hanyang.ac.kr/-93', '_blank', 'noopener,noreferrer');
+            }}
+          />
+        </ErrorBoundary>
 
         {/* 2. 배너 섹션 — 없어도 그만인 영역이라 조용히 숨긴다 */}
         <ErrorBoundary name="portal-banner">
