@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useRef, useEffect, lazy, Suspense } from 'react';
+import React, { useState, useRef, useEffect, lazy, Suspense } from 'react';
 import { usePostHog } from 'posthog-js/react';
 
 import { Bell, ChevronRight } from 'lucide-react';
@@ -6,17 +6,14 @@ import { useWeather } from '../../hooks/useWeather.js';
 import { useLibraryStatus } from '../../hooks/useLibraryStatus.js';
 import { useBanners } from '../../hooks/useBanners.js';
 import { useClubSpotlight, isClubBannerSeason } from '../../hooks/useClubSpotlight.js';
-import { useArtistRecommendations } from '../../hooks/playlist/useArtistRecommendations.js';
 import { isLibraryCrowded } from '../../../domain/entities/LibraryRoom.js';
 import { WeatherCard } from './WeatherCard.jsx';
 import { BannerCarousel } from './BannerCarousel.jsx';
 import { LibraryStatusCard } from './LibraryStatusCard.jsx';
 import { ClubSpotlightCard } from '../misc/ClubSpotlightCard.js';
-import { ArtistPromoCarousel } from '../playlist/shared/ArtistPromoCarousel.js';
 import { ErrorBoundary } from '../common/ErrorBoundary.jsx';
 import { CardFallback } from '../common/CardFallback.jsx';
 import { ModalErrorFallback } from '../common/ModalErrorFallback.jsx';
-import { preconnectSpotifyImages } from '../../../lib/preconnect.js';
 
 const WeatherAlarmSettings = lazy(() => import('./WeatherAlarmSettings.jsx').then(m => ({ default: m.WeatherAlarmSettings })));
 
@@ -37,16 +34,6 @@ export function PortalView({ isActive = true, onNavigateToTab }: PortalViewProps
   const { weather, loading: weatherLoading, error: weatherError, refetch: refetchWeather } = useWeather(isActive);
   const { library, loading: libraryLoading, error: libraryError, refetch: refetchLibrary } = useLibraryStatus(isActive);
   const { banners, loading: bannersLoading, error: bannersError } = useBanners(isActive);
-  const { data: recommendations, isLoading: recommendationsLoading } = useArtistRecommendations(isActive);
-  // 아티스트 이미지 URL은 추천 API 응답이 와야 알 수 있으므로, 응답을 기다리는 동안 이미지 서버 연결을 병렬로 열어둔다
-  useEffect(() => {
-    if (isActive) preconnectSpotifyImages();
-  }, [isActive]);
-  // 데이터가 같은 동안 배열 참조를 유지해야 캐러셀이 매 렌더마다 첫 장으로 되돌아가지 않음
-  const artistPromos = useMemo(
-    () => (recommendations ?? []).map((r) => ({ artistName: r.artist.name, artistImageUrl: r.artist.imageUrl })),
-    [recommendations],
-  );
   const spotlightClub = useClubSpotlight();
   const showClubBanner = isClubBannerSeason();
   // 주요 열람실이 매우 혼잡하면 오픈스페이스로 안내한다 (기준은 isLibraryCrowded). 클릭률을 보려면 노출 수도 있어야 해서,
@@ -99,16 +86,6 @@ export function PortalView({ isActive = true, onNavigateToTab }: PortalViewProps
         {/* 1. 에리카 날씨 섹션 */}
         <ErrorBoundary name="portal-weather" fallback={<CardFallback message="날씨 정보를 표시할 수 없습니다" />}>
           <WeatherCard weather={weather} loading={weatherLoading} error={weatherError} onRetry={refetchWeather} />
-        </ErrorBoundary>
-
-        {/* 플레이리스트 홍보 캐러셀 — 백엔드가 기기별로 추천한 가수(0~5개). 없거나 실패하면 조용히 숨긴다 */}
-        <ErrorBoundary name="portal-artist-promo">
-          <ArtistPromoCarousel
-            artists={artistPromos}
-            isActive={isActive}
-            loading={recommendationsLoading}
-            onClick={(artist) => onNavigateToTab?.('misc', undefined, 'playlist', undefined, artist.artistName)}
-          />
         </ErrorBoundary>
 
         {/* 1.5. 오늘의 동아리 추천 배너 — 중앙동아리 화면 상단과 동일한 로테이션 카드, 눌렀을 때만 기타탭>중앙동아리로 내부 이동. 3월·9월(모집 시즌)에만 노출 */}
