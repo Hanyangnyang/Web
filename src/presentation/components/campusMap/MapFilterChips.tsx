@@ -52,8 +52,8 @@ export function MapFilterChips({ value, onChange }: Props) {
             aria-pressed={active}
             className={`flex items-center gap-1 px-2 py-[7px] rounded-full text-[12px] font-bold whitespace-nowrap border transition-all duration-200 active:scale-[0.96] shadow-[0_2px_6px_rgba(0,0,0,0.08)] [-webkit-tap-highlight-color:transparent] ${
               active
-                ? 'bg-[#0E4A84] text-white border-[#0E4A84]'
-                : 'bg-white text-[#334155] border-[#e2e8f0]'
+                ? 'bg-primary text-white border-primary'
+                : 'bg-white text-slate-700 border-slate-200'
             }`}
           >
             {chip.emoji && <span className="text-[12px]">{chip.emoji}</span>}

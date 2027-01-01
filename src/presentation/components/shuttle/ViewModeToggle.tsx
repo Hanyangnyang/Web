@@ -10,7 +10,7 @@ export function ViewModeToggle({ viewMode, setViewMode }: ViewModeToggleProps) {
   const posthog = usePostHog();
 
   return (
-    <div className="relative flex bg-[#e8e8e8]/80 p-[2.5px] rounded-xl">
+    <div className="relative flex bg-[#e8e8e8]/80 dark:bg-slate-200/80 p-[2.5px] rounded-xl">
       <div
         className="absolute top-[2.5px] bottom-[2.5px] left-[2.5px] rounded-[9px] transition-all duration-300 ease-[cubic-bezier(0.25,1,0.5,1)]"
         style={{

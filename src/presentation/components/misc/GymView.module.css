@@ -25,7 +25,7 @@
 }
 
 .emptyCell {
-  background-image: radial-gradient(#e2e8f0 0.4px, transparent 0.4px);
+  background-image: radial-gradient(rgb(var(--slate-200)) 0.4px, transparent 0.4px);
   background-size: 8px 8px;
 }
 
@@ -41,8 +41,8 @@
   top: 0;
   left: 50%;
   padding: 0 0.2rem;
-  color: var(--color-text-sub, #64748b);
-  background: #fff;
+  color: rgb(var(--slate-500-fg));
+  background: rgb(var(--card));
   font-size: 0.65rem;
   font-weight: 700;
   line-height: 1;

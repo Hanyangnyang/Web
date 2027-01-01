@@ -20,7 +20,7 @@ const labelStyle = (paddingRight: number) => ({
   paddingRight,
   fontSize: 13,
   fontWeight: 500,
-  color: '#4b5563',
+  color: 'rgb(var(--gray-600-fg))',
   flexShrink: 0,
   position: 'relative' as const,
 });
@@ -104,7 +104,7 @@ export function TimeDayWheelPicker({ value, onChange, day, onDayChange }: TimeDa
         display: 'flex',
         alignItems: 'stretch',
         height: WHEEL_ITEM_H * WHEEL_VISIBLE,
-        background: 'white',
+        background: 'rgb(var(--card))',
         borderRadius: 10,
         overflow: 'hidden',
         width: 'fit-content',

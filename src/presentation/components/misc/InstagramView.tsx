@@ -35,7 +35,7 @@ function AccountItem({ acc, isFirst }: AccountItemProps) {
               src={acc.profilePicUrl}
               alt={acc.username}
               onLoad={() => setImgLoaded(true)}
-              className={`w-full h-full rounded-full object-cover border border-[#efefef] transition-opacity duration-300 ${imgLoaded ? 'opacity-100' : 'opacity-0'}`}
+              className={`w-full h-full rounded-full object-cover border border-[#efefef] dark:border-slate-200 transition-opacity duration-300 ${imgLoaded ? 'opacity-100' : 'opacity-0'}`}
             />
           </div>
           <div className="flex flex-col overflow-hidden min-w-0">

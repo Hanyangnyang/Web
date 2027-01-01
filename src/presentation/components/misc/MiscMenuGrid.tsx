@@ -1,5 +1,6 @@
 // 컴포넌트: 체대 헬스장·인스타그램 등 기타 서비스 진입 그리드
 import { Dumbbell, CalendarDays, ExternalLink, Laugh, Music, UsersRound } from 'lucide-react';
+import { ThemeSelector } from './ThemeSelector';
 
 export type MiscBoxKey = 'gym' | 'insta' | 'clubs' | 'calendar' | 'feedback' | 'playlist';
 
@@ -26,7 +27,7 @@ export function MiscMenuGrid({ onBoxClick }: MiscMenuGridProps) {
       <div className="grid grid-cols-2 gap-4">
         <div className={cardClass} onClick={() => onBoxClick('gym')}>
           <div className="w-14 h-14 bg-surface rounded-card flex items-center justify-center">
-            <Dumbbell size={28} color="#64748B" />
+            <Dumbbell size={28} className="text-slate-500" />
           </div>
           <div className="flex flex-col">
             <span className="text-[0.95rem] font-extrabold text-text-main">체대 헬스장</span>
@@ -66,7 +67,7 @@ export function MiscMenuGrid({ onBoxClick }: MiscMenuGridProps) {
 
         <div className={cardClass} onClick={() => onBoxClick('calendar')}>
           <div className="w-14 h-14 bg-surface rounded-card flex items-center justify-center">
-            <CalendarDays size={28} color="#0E4A84" />
+            <CalendarDays size={28} className="text-primary" />
           </div>
           <div className="flex flex-col">
             <span className="text-[0.95rem] font-extrabold text-text-main inline-flex items-center justify-center gap-0.5">
@@ -87,6 +88,8 @@ export function MiscMenuGrid({ onBoxClick }: MiscMenuGridProps) {
           </div>
         </div>
       </div>
+
+      <ThemeSelector />
 
       <div className="mt-4 text-center">
         <a

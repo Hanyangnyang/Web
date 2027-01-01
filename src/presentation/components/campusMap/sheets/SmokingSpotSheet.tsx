@@ -40,7 +40,7 @@ export function SmokingSpotSheet({ spots, loading, error, origin, expanded, onTo
   if (selected) {
     return (
       <StandardBottomSheet height={toCssHeight(SMOKING_DETAIL_FRACTION)}>
-        <div className="flex items-center gap-3 px-4 pt-4 pb-3 border-b border-[#f1f5f9]">
+        <div className="flex items-center gap-3 px-4 pt-4 pb-3 border-b border-slate-100">
           <span className="text-2xl flex-shrink-0">🚬</span>
           <div className="flex-1 min-w-0">
             <span className="block text-[16px] font-extrabold text-text-main truncate">{selected.name}</span>
@@ -76,7 +76,7 @@ export function SmokingSpotSheet({ spots, loading, error, origin, expanded, onTo
       onToggleExpand={onToggleExpand}
       emoji="🚬"
       title="흡연장"
-      countColorClass="text-[#475569]"
+      countColorClass="text-slate-600"
       emptyText="표시할 흡연장이 없어요"
       onSelect={onSelect}
       renderLabel={(s) => (

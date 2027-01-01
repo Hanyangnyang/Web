@@ -72,7 +72,7 @@ export function BuildingAutocompleteInput({ value, onChange, placeholder, classN
       {open && (
         <ul
           role="listbox"
-          className={`absolute ${listClassName} top-full mt-1 z-10 max-h-[200px] overflow-y-auto bg-white border border-[#e2e8f0] rounded-xl shadow-[0_6px_16px_rgba(15,23,42,0.12)] py-1`}
+          className={`absolute ${listClassName} top-full mt-1 z-10 max-h-[200px] overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-[0_6px_16px_rgba(15,23,42,0.12)] py-1`}
         >
           {suggestions.map((b) => (
             <li key={b.id} role="option" aria-selected={false}>

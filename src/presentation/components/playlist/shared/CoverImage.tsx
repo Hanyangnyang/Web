@@ -6,7 +6,7 @@ import coverFallbackSrc from '../../../../assets/playlist/cover-fallback-hanyang
 // 앨범커버·가수사진을 못 불러왔을 때 대신 보여줄 하냥이 — 번들에 들어 있어 추가 요청 없이 바로 뜬다
 export const COVER_FALLBACK_SRC: string = coverFallbackSrc;
 
-const FALLBACK_BACKGROUND = '#ffffff';
+const FALLBACK_BACKGROUND = 'rgb(var(--card))';
 
 // 하냥이가 커버 칸을 꽉 채우면 잘려 보이므로 사방에 여백을 두고 가운데에 작게 얹는다
 const FALLBACK_STYLE: CSSProperties = {

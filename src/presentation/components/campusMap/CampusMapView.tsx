@@ -522,7 +522,7 @@ export default function CampusMapView({ isActive, deepLinkChip, onDeepLinkChipHa
         <span className={`text-[18px] leading-none ${rolling ? 'inline-block [animation:drumRollShake_0.25s_ease-in-out_infinite]' : ''}`}>
           {rolling ? '🥁' : '🎲'}
         </span>
-        <span className="text-[13px] font-extrabold text-[#334155]">{rolling ? '두구두구' : diceLabel}</span>
+        <span className="text-[13px] font-extrabold text-slate-700">{rolling ? '두구두구' : diceLabel}</span>
         {rolling && (
           <span className="text-[18px] leading-none inline-block [animation:drumRollShake_0.25s_ease-in-out_infinite_0.1s]">🥁</span>
         )}
@@ -536,7 +536,7 @@ export default function CampusMapView({ isActive, deepLinkChip, onDeepLinkChipHa
         style={{ bottom: `calc(${buttonBase} + 12px)` }}
         className="absolute right-3 z-30 w-11 h-11 flex items-center justify-center rounded-full bg-white shadow-[0_2px_10px_rgba(0,0,0,0.18)] [-webkit-tap-highlight-color:transparent] active:scale-95 transition-transform disabled:opacity-60"
       >
-        <LocateFixed size={19} className={locating ? 'text-text-hint animate-pulse' : 'text-[#334155]'} />
+        <LocateFixed size={19} className={locating ? 'text-text-hint animate-pulse' : 'text-slate-700'} />
       </button>
 
       {/* 프린터 제보 플로팅 버튼 — 내 위치 버튼과 같은 줄, 그 바로 왼쪽(right = 버튼 12px + 폭 44px + 간격 8px).
@@ -599,7 +599,7 @@ export default function CampusMapView({ isActive, deepLinkChip, onDeepLinkChipHa
             className="pointer-events-auto min-w-0 flex-[2] flex items-center justify-center gap-0.5 bg-white rounded-full px-1 py-2 shadow-[0_2px_10px_rgba(0,0,0,0.12)] [-webkit-tap-highlight-color:transparent] active:scale-[0.99] transition-transform"
           >
             <span className="text-[15px] leading-none flex-shrink-0">📢</span>
-            <span className="text-[13px] font-bold text-[#334155] truncate">제보</span>
+            <span className="text-[13px] font-bold text-slate-700 truncate">제보</span>
           </button>
         </div>
         <MapFilterChips value={chip} onChange={handleChipChange} />
@@ -698,7 +698,7 @@ export default function CampusMapView({ isActive, deepLinkChip, onDeepLinkChipHa
           name="campus-map-search-overlay"
           fallback={
             <div className="absolute inset-0 z-30 bg-white flex flex-col">
-              <div className="flex items-center gap-2 px-3 py-3 border-b border-[#f1f5f9]">
+              <div className="flex items-center gap-2 px-3 py-3 border-b border-slate-100">
                 <button
                   onClick={() => setSearchOpen(false)}
                   className="p-1.5 [-webkit-tap-highlight-color:transparent] active:scale-90 transition-transform"

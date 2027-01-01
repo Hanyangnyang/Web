@@ -66,15 +66,21 @@ textarea,
 
 /* ─── CSS 변수 (style={} 인라인에서 계속 참조됨) ─── */
 :root {
-  --color-primary: #0E4A84;
-  --color-text-hint: #94a3b8;
+  /* 색 값은 tailwind.theme.js가 넣는 테마 변수(--primary-text 등)를 따라간다 — 다크모드에서 함께 바뀜 */
+  --color-primary: rgb(var(--primary-text));
+  --color-text-hint: rgb(var(--text-hint));
   --radius-card: 12px;
+  --toggle-off: #e0e0e0; /* 셔틀 '전체 시간표' 토글의 꺼짐 트랙 */
+}
+
+.dark {
+  --toggle-off: rgb(var(--slate-300));
 }
 
 body {
   font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  background-color: #FCFCFD;
-  color: #212529;
+  background-color: rgb(var(--surface));
+  color: rgb(var(--text-main));
   /* 100vh가 아니라 100dvh여야 한다. 모바일 브라우저에서 100vh는 '주소창이 접혔다고 가정한'
      최대 높이라, 주소창이 떠 있는 동안 body가 앱 컨테이너(App.tsx의 h-[100dvh])보다
      주소창 높이만큼 커진다. 그 초과분이 문서 스크롤이 되어 화면이 통째로 밀린다. */
@@ -299,7 +305,7 @@ body {
 }
 
 .skeleton-shimmer {
-  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background: linear-gradient(90deg, rgb(var(--slate-200)) 25%, rgb(var(--slate-100)) 50%, rgb(var(--slate-200)) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s ease-in-out infinite;
 }
@@ -366,7 +372,7 @@ body {
 .alarm-toggle-slider {
   position: absolute;
   inset: 0;
-  background: #e2e8f0;
+  background: rgb(var(--slate-200));
   border-radius: 999px;
   cursor: pointer;
   transition: background 0.2s;
@@ -480,7 +486,7 @@ body {
 }
 
 .img-shimmer {
-  background-image: linear-gradient(100deg, #eef1f4 30%, #f8fafc 50%, #eef1f4 70%);
+  background-image: linear-gradient(100deg, rgb(var(--slate-100)) 30%, rgb(var(--slate-50)) 50%, rgb(var(--slate-100)) 70%);
   background-size: 300% 100%;
   animation: imgShimmerSweep 1.4s ease-in-out infinite;
 }

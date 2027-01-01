@@ -479,7 +479,7 @@ export function PlaylistView({ onBack, isActive = true, deepLinkTrackId, onDeepL
       ref={scrollContainerRef}
       className="playlist-root fixed inset-0 z-[1001] overflow-y-auto overflow-x-hidden mx-auto w-full max-w-app px-4 py-4"
       style={{
-        backgroundColor: '#FFFFFF',
+        backgroundColor: 'rgb(var(--card))',
         animation: 'fadeIn 0.25s ease-out',
         // 상태바/노치 높이만큼 루트 자체를 아래로 내림(학식·셔틀 탭과 같은 구조) — 스크롤 영역이 노치 아래에서 시작하므로
         // sticky 헤더는 top 보정 없이 영역 맨 위(-top-6)에 붙는다

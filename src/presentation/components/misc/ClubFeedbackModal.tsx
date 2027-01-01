@@ -56,7 +56,7 @@ export function ClubFeedbackModal({ onClose }: ClubFeedbackModalProps) {
               onChange={(e) => setContent(e.target.value)}
               placeholder="OO 동아리 인스타 계정명 OO인데 추가해주세요!"
               rows={4}
-              className="w-full bg-surface border border-[#e2e8f0] rounded-xl px-3 py-2.5 text-sm text-text-main placeholder-text-hint outline-none resize-none focus:border-primary"
+              className="w-full bg-surface border border-slate-200 rounded-xl px-3 py-2.5 text-sm text-text-main placeholder-text-hint outline-none resize-none focus:border-primary"
             />
             <div className="text-right text-[11px] text-text-hint mt-1 mb-3">
               {content.length}/{MAX_LENGTH}

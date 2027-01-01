@@ -172,7 +172,7 @@ export function ShareSheet({ cafeName, dateLabel, mealType, featuredItem, shareU
           onClick={handleShare}
         >
           <div className="w-[52px] h-[52px] rounded-card flex items-center justify-center bg-slate-100">
-            <Share2 size={20} color="#475569" />
+            <Share2 size={20} className="text-slate-600" />
           </div>
           <span className="text-xs font-semibold text-text-main">공유하기</span>
         </button>

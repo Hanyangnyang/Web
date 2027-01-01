@@ -10,6 +10,7 @@ import { initSentry } from './lib/sentry.js'
 import { getPlatform } from './lib/platform.js'
 import { ErrorBoundary } from './presentation/components/common/ErrorBoundary.jsx'
 import { AppCrashScreen } from './presentation/components/common/AppCrashScreen.jsx'
+import { watchSystemTheme } from './lib/theme'
 
 // Sentry는 초기 렌더를 막지 않도록, 브라우저가 한가할 때(idle) 지연 로드
 const scheduleIdle: (cb: () => void) => void =
@@ -27,6 +28,9 @@ if (import.meta.env.VITE_POSTHOG_KEY) {
   })
   posthog.register({ environment: import.meta.env.MODE, platform: getPlatform() })
 }
+
+// 다크 클래스 자체는 index.html 인라인 스크립트가 첫 페인트 전에 이미 붙였다 — 여기선 기기 다크모드 전환만 따라가게 함
+watchSystemTheme()
 
 // Kakao SDK는 더 이상 여기서 초기화하지 않음 — ShareSheet가 마운트될 때 lib/kakaoShare.js가 지연 로드함
 

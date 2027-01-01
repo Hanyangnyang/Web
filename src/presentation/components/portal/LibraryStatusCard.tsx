@@ -129,7 +129,7 @@ export function LibraryStatusCard({ library, loading, error, onRetry, showOpenSp
         {/* 헤더 */}
         <div className="flex items-center justify-between pb-2.5 border-b border-slate-100 mb-2">
           <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-lg bg-blue-50 border border-blue-100/80 flex items-center justify-center text-[#0E4A84] flex-shrink-0">
+            <div className="w-6 h-6 rounded-lg bg-blue-50 border border-blue-100/80 flex items-center justify-center text-primary flex-shrink-0">
               <BookOpen size={14} />
             </div>
             <div className="flex items-center gap-1.5">
@@ -195,7 +195,7 @@ export function LibraryStatusCard({ library, loading, error, onRetry, showOpenSp
 
                   {/* 라인 2: 대형 핵심 수치 메트릭 */}
                   <div className="flex items-baseline gap-1 my-0.5">
-                    <span className="text-base font-black text-[#0E4A84] leading-none">
+                    <span className="text-base font-black text-primary leading-none">
                       {room.available}
                     </span>
                     <span className="text-[11px] font-bold text-slate-600">석 남음</span>
