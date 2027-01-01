@@ -171,5 +171,5 @@ export function MiscView({ resetSignal, isActive = false, deepLinkBox, deepLinkB
     );
   }
 
-  return <MiscMenuGrid onBoxClick={handleBoxClick} />;
+  return <MiscMenuGrid onBoxClick={handleBoxClick} isActive={isActive} />;
 }

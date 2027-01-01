@@ -1,6 +1,7 @@
 // 컴포넌트: 체대 헬스장·인스타그램 등 기타 서비스 진입 그리드
 import { Dumbbell, CalendarDays, ExternalLink, Laugh, Music, UsersRound } from 'lucide-react';
 import { ThemeSelector } from './ThemeSelector';
+import { Coachmark, useCoachmark } from '../playlist/shared/Coachmark';
 
 export type MiscBoxKey = 'gym' | 'insta' | 'clubs' | 'calendar' | 'feedback' | 'playlist';
 
@@ -14,16 +15,29 @@ const InstagramIcon = ({ size = 24, color = 'currentColor' }: { size?: number; c
 
 const cardClass = "bg-white border border-slate-200 rounded-card aspect-square px-4 flex flex-col items-center justify-center text-center gap-3 cursor-pointer transition-all duration-200 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.05)] hover:-translate-y-0.5 hover:border-hyu-blue-light hover:shadow-[0_10px_15px_-3px_rgba(0,0,0,0.1)] active:scale-[0.98]";
 
+// 다크 모드 안내 말풍선을 한 번 봤는지 — 다시 안 뜨게 기기에 남겨둔다
+const DARK_MODE_COACHMARK_SEEN_KEY = 'dark_mode_coachmark_seen';
+
 interface MiscMenuGridProps {
   onBoxClick: (box: MiscBoxKey) => void;
+  // 기타탭이 지금 화면에 보이는지 — 탭은 안 보일 때도 마운트돼 있어서, 말풍선이 안 보이는 곳에서 떴다 사라지지 않게 함
+  isActive?: boolean;
 }
 
-export function MiscMenuGrid({ onBoxClick }: MiscMenuGridProps) {
+export function MiscMenuGrid({ onBoxClick, isActive = false }: MiscMenuGridProps) {
+  const darkModeCoachmark = useCoachmark(DARK_MODE_COACHMARK_SEEN_KEY, isActive);
+
   return (
     <div className="-mt-2 pb-20 [animation:slideUp_0.4s_ease-out]">
       <div className="flex items-center justify-between gap-2 mb-1">
         <h2 className="text-2xl font-extrabold text-text-main">기타 서비스</h2>
-        <ThemeSelector />
+        <div className="relative">
+          <ThemeSelector />
+          {/* 다크 모드 출시 안내 — 처음 한 번, 3초만 떴다 사라진다. 버튼을 바로 눌러볼 수 있게 화면은 어둡게 덮지 않음 */}
+          <Coachmark {...darkModeCoachmark} dim={false} className="absolute left-0 top-full mt-2" tailClassName="left-9">
+            다크 모드가 생겼어요!
+          </Coachmark>
+        </div>
       </div>
       <p className="text-base text-text-sub mb-4">학교 생활을 위한 유용한 기능 모음</p>
 
