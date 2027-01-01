@@ -87,7 +87,7 @@ export function StoreSheet({ stores, loading, error, onRetry, title, college, on
               <button
                 type="button"
                 onClick={() => { void openKakaoMap(kakaoMapUrl); }}
-                className="min-w-0 flex items-center gap-1 text-[11px] font-bold text-[#3C1E1E] bg-[#FEE500]/25 rounded-lg px-2 py-1.5 active:bg-[#FEE500]/40 transition-colors [-webkit-tap-highlight-color:transparent]"
+                className="min-w-0 flex items-center gap-1 text-[11px] font-bold text-[#3C1E1E] bg-[#FEE500]/25 dark:bg-[#FFF9BF] rounded-lg px-2 py-1.5 active:bg-[#FEE500]/40 dark:active:bg-[#FFF599] transition-colors [-webkit-tap-highlight-color:transparent]"
               >
                 <span className="truncate">카카오맵</span>
                 <ExternalLink size={11} className="flex-shrink-0" />
