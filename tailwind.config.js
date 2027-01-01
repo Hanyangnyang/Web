@@ -2,7 +2,7 @@ import { themedColors, themedTextColors, themedBackgroundColors, themeVarsPlugin
 
 /** @type {import('tailwindcss').Config} */
 export default {
-  // <html class="dark">일 때 다크 — 클래스는 src/lib/theme.ts가 붙인다
+  // <html class="dark">일 때 다크 — 클래스는 index.html 인라인 스크립트와 src/lib/theme.ts가 붙인다
   darkMode: 'class',
   content: [
     './index.html',

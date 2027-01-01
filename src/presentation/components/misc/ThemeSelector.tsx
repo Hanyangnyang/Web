@@ -1,10 +1,9 @@
-// 컴포넌트: 화면 테마(시스템 설정 / 라이트 / 다크) 선택 — 기타탭 하단
-import { Monitor, Moon, Sun, type LucideIcon } from 'lucide-react';
+// 컴포넌트: 화면 테마(라이트 / 다크) 선택 — 기타탭 하단
+import { Moon, Sun, type LucideIcon } from 'lucide-react';
 import { useThemePreference } from '../../hooks/useThemePreference';
 import type { ThemePreference } from '../../../lib/theme';
 
 const OPTIONS: { value: ThemePreference; label: string; Icon: LucideIcon }[] = [
-  { value: 'system', label: '시스템 설정', Icon: Monitor },
   { value: 'light', label: '라이트', Icon: Sun },
   { value: 'dark', label: '다크', Icon: Moon },
 ];
