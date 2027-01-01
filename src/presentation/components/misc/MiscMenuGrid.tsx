@@ -1,7 +1,7 @@
 // 컴포넌트: 체대 헬스장·인스타그램 등 기타 서비스 진입 그리드
-import { Dumbbell, CalendarDays, ExternalLink, Laugh, Music, UsersRound } from 'lucide-react';
+import { Dumbbell, CalendarDays, ExternalLink, Laugh, Moon, Music, UsersRound } from 'lucide-react';
 import { ThemeSelector } from './ThemeSelector';
-import { Coachmark, useCoachmark } from '../playlist/shared/Coachmark';
+import { useCoachmark } from '../playlist/shared/Coachmark';
 
 export type MiscBoxKey = 'gym' | 'insta' | 'clubs' | 'calendar' | 'feedback' | 'playlist';
 
@@ -37,10 +37,22 @@ export function MiscMenuGrid({ onBoxClick, isActive = false }: MiscMenuGridProps
         </div>
         <div className="relative flex-shrink-0">
           <ThemeSelector />
-          {/* 다크 모드 출시 안내 — 처음 한 번, 3초만 떴다 사라진다. 버튼을 바로 눌러볼 수 있게 화면은 어둡게 덮지 않음 */}
-          <Coachmark {...darkModeCoachmark} dim={false} className="absolute right-0 top-full mt-2" tailClassName="right-9">
-            다크 모드가 생겼어요!
-          </Coachmark>
+          {/* 다크 모드 출시 안내 — 처음 한 번, 3초만 떴다 사라진다(언제 뜨고 지는지는 useCoachmark가 정함).
+              색은 셔틀 '이 출발지가 맞나요?' 말풍선과 같은 진한 회색. 버튼을 바로 눌러볼 수 있게 터치는 막지 않는다 */}
+          {darkModeCoachmark.state !== 'hidden' && (
+            <div
+              role="status"
+              onAnimationEnd={darkModeCoachmark.onAnimationEnd}
+              className={`absolute right-0 top-full mt-2 z-40 w-max pointer-events-none ${darkModeCoachmark.state === 'visible' ? '[animation:fadeIn_0.3s_ease-out]' : '[animation:fadeOut_0.4s_ease-in_forwards]'}`}
+            >
+              <div className="relative flex items-center gap-1.5 whitespace-nowrap bg-[rgba(33,37,41,0.9)] dark:bg-[rgba(71,85,105,0.95)] text-white text-[12px] font-bold px-3.5 py-2.5 rounded-card shadow-[0_12px_24px_-6px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+                <Moon size={14} strokeWidth={2.5} className="flex-shrink-0" />
+                다크 모드가 생겼어요!
+                {/* 꼬리 — 위의 테마 버튼 가운데를 가리킨다. 색은 말풍선 본체와 같아야 한다 */}
+                <span className="absolute bottom-full right-[38px] w-0 h-0 border-[6px] border-transparent border-b-[rgba(33,37,41,0.9)] dark:border-b-[rgba(71,85,105,0.95)]" />
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
