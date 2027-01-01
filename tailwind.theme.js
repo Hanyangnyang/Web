@@ -22,6 +22,9 @@ const DARK_NEUTRAL_TEXT = {
   500: '#97A3B4', 600: '#B6C0CD', 700: '#CBD5E1', 800: '#E2E8F0', 900: '#F1F5F9', 950: '#F8FAFC',
 }
 
+// 다크 화면의 primary — 테마 전환 버튼처럼 라이트에서도 이 밝기를 그대로 쓰는 곳이 있어 이름을 붙여 둔다
+const PRIMARY_BRIGHT = '#2B6CB0'
+
 // ─── 의미 토큰: [라이트, 다크] ───
 const SEMANTIC = {
   surface: ['#FCFCFD', DARK_APP_BG],
@@ -29,7 +32,7 @@ const SEMANTIC = {
   'text-main': ['#212529', '#E9ECEF'],
   'text-sub': ['#6C757D', '#A3ADB8'],
   'text-hint': ['#94A3B8', '#76828F'],
-  primary: ['#0E4A84', '#2B6CB0'], // 배경·테두리용 — 다크에서도 흰 글자가 읽히는 밝기
+  primary: ['#0E4A84', PRIMARY_BRIGHT], // 배경·테두리용 — 다크에서도 흰 글자가 읽히는 밝기
   'primary-text': ['#0E4A84', '#7FB2EA'], // 글자용 — 남색은 어두운 배경에서 안 읽혀서 밝은 파랑으로
   'success-dark': ['#1A7A42', '#4ADE80'],
   'warning-dark': ['#9A6200', '#FBBF24'],
@@ -64,6 +67,7 @@ export const themedColors = {
   'text-hint': ref('text-hint'),
   primary: {
     DEFAULT: ref('primary'),
+    bright: PRIMARY_BRIGHT, // 테마와 상관없이 같은 색
     glow: 'rgba(14, 74, 132, 0.2)',
   },
   success: { DEFAULT: '#27AE60', dark: ref('success-dark') },
