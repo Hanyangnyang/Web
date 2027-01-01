@@ -22,7 +22,8 @@ export function ThemeSelector() {
       onClick={() => setPreference(next)}
       className="flex items-center justify-center gap-1 px-3 py-1.5 rounded-full border border-slate-200 dark:border-transparent bg-white dark:bg-primary text-text-sub dark:text-white text-[0.75rem] font-bold whitespace-nowrap shadow-[0_2px_4px_rgba(0,0,0,0.03)] dark:shadow-[0_2px_8px_rgba(0,0,0,0.12)] transition-transform duration-200 active:scale-95 [-webkit-tap-highlight-color:transparent]"
     >
-      <Icon size={14} strokeWidth={2.25} />
+      {/* theme-transition-inherit: 아이콘 색이 글자와 같은 프레임에 바뀌게 한다 (이유는 index.css) */}
+      <Icon size={14} strokeWidth={2.25} className="theme-transition-inherit" />
       {label}
     </button>
   );

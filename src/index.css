@@ -86,6 +86,14 @@ html.theme-transition *::after {
   transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease, fill 0.45s ease, stroke 0.45s ease, box-shadow 0.45s ease !important;
 }
 
+/* 부모 글자색을 그대로 물려받는 아이콘용. 위 규칙 때문에 자식(svg·path)에도 color transition이 걸려 있어서,
+   부모 색이 바뀌기 시작하면 자식이 한두 프레임 뒤에 자기 transition을 따로 시작해 글자보다 늦게 따라온다.
+   이 클래스가 붙은 요소와 그 안쪽은 자기 transition 없이 부모 색을 그대로 따른다 */
+html.theme-transition .theme-transition-inherit,
+html.theme-transition .theme-transition-inherit * {
+  transition: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html.theme-transition,
   html.theme-transition *,
