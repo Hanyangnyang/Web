@@ -23,12 +23,14 @@ const TABS = [
 interface BottomNavProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
+  // 기타탭에 새 기능이 생겼음을 알리는 NEW 뱃지 — 언제 보일지는 App이 정한다
+  showMiscNew?: boolean;
 }
 
 const LONG_PRESS_MS = 250;
 const DRAG_START_PX = 8;
 
-export function BottomNav({ activeTab, setActiveTab }: BottomNavProps) {
+export function BottomNav({ activeTab, setActiveTab, showMiscNew = false }: BottomNavProps) {
   const activeIndex = TABS.findIndex((tab) => tab.key === activeTab);
 
   // 꾹 누르거나 옆으로 밀면 캡슐을 손가락으로 끌고 다니다가, 손을 뗀 칸의 탭으로 전환
@@ -123,6 +125,9 @@ export function BottomNav({ activeTab, setActiveTab }: BottomNavProps) {
               hoverIndex === index ? 'text-hyu-blue-light' : 'text-slate-600'
             }`}
           >
+            {key === 'misc' && showMiscNew && (
+              <span className="pointer-events-none absolute -top-2 right-0 whitespace-nowrap rounded-full bg-red-500 px-2 py-[4px] text-[9px] font-extrabold leading-none text-white shadow-sm">NEW</span>
+            )}
             {icon}
             <span className="text-[0.65rem] font-semibold whitespace-nowrap">{label}</span>
           </div>
