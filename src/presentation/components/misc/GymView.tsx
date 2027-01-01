@@ -173,11 +173,11 @@ export function GymView({ onBack }: GymViewProps) {
             <div className="flex items-center gap-2 mb-1">
               <h1 className="text-xl font-bold text-text-main m-0">체대 헬스장</h1>
 
-              {/* 기간 선택 드롭다운 */}
+              {/* 기간 선택 드롭다운 — 라이트의 옅은 남색 배경은 다크에서 거의 안 보여서, 다크에선 밝은 파랑을 더 진하게 깐다 */}
               <div className="relative inline-block select-none" ref={dropdownRef}>
                 <button
                   onClick={() => setDropdownOpen(p => !p)}
-                  className="bg-[rgba(14,74,132,0.08)] text-primary text-[0.68rem] font-black px-2.5 py-1 rounded-card uppercase flex items-center gap-1 transition-all active:scale-95 duration-100 hover:bg-[rgba(14,74,132,0.14)]"
+                  className="bg-[rgba(14,74,132,0.08)] dark:bg-primary/30 text-primary text-[0.68rem] font-black px-2.5 py-1 rounded-card uppercase flex items-center gap-1 transition-all active:scale-95 duration-100 hover:bg-[rgba(14,74,132,0.14)] dark:hover:bg-primary/40"
                 >
                   <span>{currentPeriod.title}</span>
                   <ChevronDown size={11} className={`text-primary transition-transform duration-200 ${dropdownOpen ? 'rotate-180' : ''}`} />

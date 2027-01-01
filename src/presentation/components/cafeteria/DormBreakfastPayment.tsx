@@ -20,7 +20,7 @@ function PaymentLine({ compact = false }: { compact?: boolean }) {
           e.stopPropagation(); // 카드 클릭(식당 접기/펼치기)으로 번지지 않게
           openDormBreakfastPayment();
         }}
-        className={`flex-shrink-0 inline-flex items-center gap-0.5 font-semibold rounded-full active:scale-95 transition-transform bg-primary/[0.06] text-primary ${compact ? 'text-[11px] px-2 py-0.5' : 'text-[12px] px-2.5 py-1'}`}
+        className={`flex-shrink-0 inline-flex items-center gap-0.5 font-semibold rounded-full active:scale-95 transition-transform bg-primary/[0.06] dark:bg-primary/30 text-primary ${compact ? 'text-[11px] px-2 py-0.5' : 'text-[12px] px-2.5 py-1'}`}
       >
         결제하기
         <ExternalLink size={compact ? 11 : 12} strokeWidth={2.75} style={{ opacity: 0.8 }} />

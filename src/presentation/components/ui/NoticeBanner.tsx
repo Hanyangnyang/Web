@@ -19,9 +19,10 @@ interface NoticeBannerProps {
   visibleSpacingClass?: string;
 }
 
+// 버튼의 옅은 남색 배경(6%)은 어두운 화면에서 거의 안 보여서, 다크에선 밝은 파랑을 더 진하게(30%) 깐다
 const VARIANT_STYLE = {
-  info: { container: 'bg-primary/[0.04] border-primary/10', icon: 'text-primary', button: 'bg-primary/[0.06] text-primary' },
-  plain: { container: 'bg-white border-slate-200', icon: 'text-primary', button: 'bg-primary/[0.06] text-primary' },
+  info: { container: 'bg-primary/[0.04] border-primary/10', icon: 'text-primary', button: 'bg-primary/[0.06] dark:bg-primary/30 text-primary' },
+  plain: { container: 'bg-white border-slate-200', icon: 'text-primary', button: 'bg-primary/[0.06] dark:bg-primary/30 text-primary' },
   error: { container: 'bg-error/[0.06] border-error/60', icon: 'text-error', button: 'bg-error/90 text-white shadow-[0_4px_12px_rgba(239,68,68,0.2)]' },
 };
 

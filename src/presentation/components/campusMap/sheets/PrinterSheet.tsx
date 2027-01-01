@@ -183,7 +183,7 @@ export function PrinterSheet({ printers, loading, error, origin, expanded, onTog
             <span className="min-w-0 text-[12px] font-semibold text-text-main leading-snug truncate">
               {selected.notes && selected.price && selected.paymentMethod ? '틀린 정보가 있나요?' : '추가할 정보가 있나요?'}
             </span>
-            <span className="flex-shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-primary/[0.06] text-primary">
+            <span className="flex-shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-primary/[0.06] dark:bg-primary/30 text-primary">
               제보하기
             </span>
           </button>
