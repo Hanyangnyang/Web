@@ -29,9 +29,13 @@ export function MiscMenuGrid({ onBoxClick, isActive = false }: MiscMenuGridProps
 
   return (
     <div className="-mt-2 pb-20 [animation:slideUp_0.4s_ease-out]">
-      <div className="flex items-center justify-between gap-2 mb-1">
-        <h2 className="text-2xl font-extrabold text-text-main">기타 서비스</h2>
-        <div className="relative">
+      {/* 테마 버튼은 제목 한 줄이 아니라 제목+설명 두 줄 높이의 가운데에 둔다 */}
+      <div className="flex items-center justify-between gap-2 mb-4">
+        <div className="min-w-0">
+          <h2 className="text-2xl font-extrabold text-text-main mb-1">기타 서비스</h2>
+          <p className="text-base text-text-sub">학교 생활을 위한 유용한 기능 모음</p>
+        </div>
+        <div className="relative flex-shrink-0">
           <ThemeSelector />
           {/* 다크 모드 출시 안내 — 처음 한 번, 3초만 떴다 사라진다. 버튼을 바로 눌러볼 수 있게 화면은 어둡게 덮지 않음 */}
           <Coachmark {...darkModeCoachmark} dim={false} className="absolute right-0 top-full mt-2" tailClassName="right-9">
@@ -39,7 +43,6 @@ export function MiscMenuGrid({ onBoxClick, isActive = false }: MiscMenuGridProps
           </Coachmark>
         </div>
       </div>
-      <p className="text-base text-text-sub mb-4">학교 생활을 위한 유용한 기능 모음</p>
 
       <div className="grid grid-cols-2 gap-4">
         <div className={cardClass} onClick={() => onBoxClick('gym')}>

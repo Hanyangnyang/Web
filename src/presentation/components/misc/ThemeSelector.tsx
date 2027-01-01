@@ -1,4 +1,4 @@
-// 컴포넌트: 화면 테마 전환 버튼 — 기타탭 제목 줄 오른쪽
+// 컴포넌트: 화면 테마 전환 버튼 — 기타탭 제목·설명 오른쪽
 import { Moon, Sun, type LucideIcon } from 'lucide-react';
 import { useThemePreference } from '../../hooks/useThemePreference';
 import type { ThemePreference } from '../../../lib/theme';
