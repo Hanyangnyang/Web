@@ -64,7 +64,6 @@ export const themedColors = {
   'text-hint': ref('text-hint'),
   primary: {
     DEFAULT: ref('primary'),
-    soft: '#8FB0F3', // 연한 파랑 알약 — 플레이리스트의 선택된 칩(CHIP_ACTIVE)과 같은 색. 테마와 상관없이 같은 값
     glow: 'rgba(14, 74, 132, 0.2)',
   },
   success: { DEFAULT: '#27AE60', dark: ref('success-dark') },
