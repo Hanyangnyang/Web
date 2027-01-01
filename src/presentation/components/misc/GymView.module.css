@@ -29,6 +29,11 @@
   background-size: 8px 8px;
 }
 
+/* 다크모드: 어두운 칸 위에서는 점이 또렷하게 도드라져 눈이 어지러워서 무늬를 뺀다. 라이트는 거의 안 보이는 옅은 질감이라 그대로 */
+:global(.dark) .emptyCell {
+  background-image: none;
+}
+
 .timeCell {
   height: 2.5rem;
   padding: 0;
