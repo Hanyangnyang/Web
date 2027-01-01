@@ -21,7 +21,10 @@ interface MiscMenuGridProps {
 export function MiscMenuGrid({ onBoxClick }: MiscMenuGridProps) {
   return (
     <div className="-mt-2 pb-20 [animation:slideUp_0.4s_ease-out]">
-      <h2 className="text-2xl font-extrabold text-text-main mb-1">기타 서비스</h2>
+      <div className="flex items-center justify-between gap-2 mb-1">
+        <h2 className="text-2xl font-extrabold text-text-main">기타 서비스</h2>
+        <ThemeSelector />
+      </div>
       <p className="text-base text-text-sub mb-4">학교 생활을 위한 유용한 기능 모음</p>
 
       <div className="grid grid-cols-2 gap-4">
@@ -88,8 +91,6 @@ export function MiscMenuGrid({ onBoxClick }: MiscMenuGridProps) {
           </div>
         </div>
       </div>
-
-      <ThemeSelector />
 
       <div className="mt-4 text-center">
         <a
