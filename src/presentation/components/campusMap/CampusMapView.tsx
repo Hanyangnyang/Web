@@ -502,7 +502,7 @@ export default function CampusMapView({ isActive, deepLinkChip, onDeepLinkChipHa
           style={{ bottom: `calc(${buttonBase} + 128px)` }}
           onAnimationEnd={() => { if (diceCoachmark === 'leaving') setDiceCoachmark('hidden'); }}
         >
-          <div className="relative whitespace-nowrap bg-gradient-to-br from-amber-300 to-orange-400 text-[#5b3a00] text-[12.5px] font-extrabold leading-snug px-3.5 py-2.5 rounded-2xl shadow-[0_6px_18px_rgba(217,119,6,0.35)]">
+          <div className="relative whitespace-nowrap bg-gradient-to-br from-amber-300 dark:from-[#fcd34d] to-orange-400 dark:to-orange-400 text-[#5b3a00] text-[12.5px] font-extrabold leading-snug px-3.5 py-2.5 rounded-2xl shadow-[0_6px_18px_rgba(217,119,6,0.35)]">
             오늘 뭐 먹을지 고민된다면? 눌러봐! 🎲
             <span className="absolute -bottom-1.5 right-7 w-3 h-3 bg-orange-400 rotate-45 rounded-[2px]" />
           </div>

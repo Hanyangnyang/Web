@@ -86,6 +86,8 @@ export function Coachmark({ state, onAnimationEnd, dismiss, children, className 
           말풍선이 backdrop-blur 헤더(sticky) 안에 있으면 그 안의 position:fixed는 화면이 아니라 헤더 기준이 돼서 헤더만 막고 나머지는 못 막았음 →
           document.body로 포털을 띄워 항상 화면 전체를 덮음(z는 플레이리스트 루트 z-[1001]보다 위). 말풍선이 사라지면(state hidden → return null) 같이 사라짐 */}
       {dim && createPortal(<div className="fixed inset-0 z-[1100] pointer-events-auto touch-none" onPointerDown={dismiss} aria-hidden="true" />, document.body)}
+      {/* 색은 라이트·다크에서 같다 — amber-300은 다크에서 어두운 값으로 바뀌는 토큰이라 dark:from-[…]으로 라이트 값(#fcd34d)을 다시 지정한다.
+          dark:from-*이 끝 색을 투명으로 되돌리기 때문에 dark:to-orange-400도 같이 적어야 한다 */}
       {/* 모양·색은 캠퍼스맵 '뭐먹지' 말풍선과 동일. 두 번째 그림자(100vmax 확산)가 말풍선 둘레 화면 전체를 어둡게 덮어 시선이 말풍선으로 가게 한다 —
           별도 오버레이가 아니라 말풍선 자신의 그림자라 말풍선 위치·페이드와 항상 함께 움직이고 클릭도 막지 않는다 */}
       {/* 스포트라이트: 투명한 구멍 모양 요소의 그림자 확산이 구멍을 뺀 화면 전체를 어둡게 덮음. 말풍선(relative)이 DOM상 뒤라 이 위에 그려짐 */}
@@ -96,7 +98,7 @@ export function Coachmark({ state, onAnimationEnd, dismiss, children, className 
           style={{ left: spotlight.left, top: spotlight.top, width: spotlight.width, height: spotlight.height }}
         />
       )}
-      <div className={`relative whitespace-nowrap bg-gradient-to-br from-amber-300 to-orange-400 text-[#5b3a00] text-[13.5px] font-extrabold leading-snug px-3.5 py-2.5 rounded-2xl ${dim && !spotlight ? 'shadow-[0_6px_18px_rgba(217,119,6,0.35),0_0_0_100vmax_rgba(0,0,0,0.4)]' : 'shadow-[0_6px_18px_rgba(217,119,6,0.35)]'}`}>
+      <div className={`relative whitespace-nowrap bg-gradient-to-br from-amber-300 dark:from-[#fcd34d] to-orange-400 dark:to-orange-400 text-[#5b3a00] text-[13.5px] font-extrabold leading-snug px-3.5 py-2.5 rounded-2xl ${dim && !spotlight ? 'shadow-[0_6px_18px_rgba(217,119,6,0.35),0_0_0_100vmax_rgba(0,0,0,0.4)]' : 'shadow-[0_6px_18px_rgba(217,119,6,0.35)]'}`}>
         {children}
         <span className={`absolute ${tail === 'top' ? '-top-1.5' : '-bottom-1.5'} ${tailClassName} w-3 h-3 bg-orange-400 rotate-45 rounded-[2px]`} />
       </div>
