@@ -1,34 +1,27 @@
-// 컴포넌트: 화면 테마(라이트 모드 / 다크 모드) 전환 버튼 — 기타탭 제목 줄 오른쪽
+// 컴포넌트: 화면 테마 전환 버튼 — 기타탭 제목 줄 오른쪽
 import { Moon, Sun, type LucideIcon } from 'lucide-react';
 import { useThemePreference } from '../../hooks/useThemePreference';
 import type { ThemePreference } from '../../../lib/theme';
 
-const OPTIONS: { value: ThemePreference; label: string; Icon: LucideIcon }[] = [
-  { value: 'light', label: '라이트 모드', Icon: Sun },
-  { value: 'dark', label: '다크 모드', Icon: Moon },
-];
+// 버튼에는 "누르면 바뀔 모드"를 적는다 — 라이트 화면에선 '다크 모드', 다크 화면에선 '라이트 모드'
+const NEXT: Record<ThemePreference, { value: ThemePreference; label: string; Icon: LucideIcon }> = {
+  light: { value: 'dark', label: '다크 모드', Icon: Moon },
+  dark: { value: 'light', label: '라이트 모드', Icon: Sun },
+};
 
 export function ThemeSelector() {
   const [preference, setPreference] = useThemePreference();
+  const { value, label, Icon } = NEXT[preference];
 
   return (
-    <div role="radiogroup" aria-label="화면 테마" className="flex bg-slate-100 p-[3px] rounded-xl">
-      {OPTIONS.map(({ value, label, Icon }) => {
-        const selected = preference === value;
-        return (
-          <button
-            key={value}
-            type="button"
-            role="radio"
-            aria-checked={selected}
-            onClick={() => setPreference(value)}
-            className={`flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-[9px] text-[0.75rem] font-bold whitespace-nowrap transition-colors duration-200 ${selected ? 'bg-primary text-white shadow-[0_2px_8px_rgba(0,0,0,0.12)]' : 'text-text-sub'}`}
-          >
-            <Icon size={14} strokeWidth={2.25} />
-            {label}
-          </button>
-        );
-      })}
-    </div>
+    <button
+      type="button"
+      aria-label={`${label}로 전환`}
+      onClick={() => setPreference(value)}
+      className="flex items-center justify-center gap-1 px-3 py-1.5 rounded-full bg-primary text-white text-[0.75rem] font-bold whitespace-nowrap shadow-[0_2px_8px_rgba(0,0,0,0.12)] transition-transform duration-200 active:scale-95 [-webkit-tap-highlight-color:transparent]"
+    >
+      <Icon size={14} strokeWidth={2.25} />
+      {label}
+    </button>
   );
 }

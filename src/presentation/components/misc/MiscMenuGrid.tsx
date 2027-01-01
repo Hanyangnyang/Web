@@ -34,7 +34,7 @@ export function MiscMenuGrid({ onBoxClick, isActive = false }: MiscMenuGridProps
         <div className="relative">
           <ThemeSelector />
           {/* 다크 모드 출시 안내 — 처음 한 번, 3초만 떴다 사라진다. 버튼을 바로 눌러볼 수 있게 화면은 어둡게 덮지 않음 */}
-          <Coachmark {...darkModeCoachmark} dim={false} className="absolute left-0 top-full mt-2" tailClassName="left-9">
+          <Coachmark {...darkModeCoachmark} dim={false} className="absolute right-0 top-full mt-2" tailClassName="right-9">
             다크 모드가 생겼어요!
           </Coachmark>
         </div>
