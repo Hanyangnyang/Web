@@ -1,6 +1,6 @@
 // 컴포넌트: 체대 헬스장·인스타그램 등 기타 서비스 진입 그리드
 import { Dumbbell, CalendarDays, ExternalLink, Laugh, Music, UsersRound } from 'lucide-react';
-import { ThemeSelector } from './ThemeSelector';
+import { ThemeHintBubble, ThemeSelector } from './ThemeSelector';
 import { useCoachmark } from '../playlist/shared/Coachmark';
 
 export type MiscBoxKey = 'gym' | 'insta' | 'clubs' | 'calendar' | 'feedback' | 'playlist';
@@ -36,22 +36,13 @@ export function MiscMenuGrid({ onBoxClick, isActive = false }: MiscMenuGridProps
           <p className="text-base text-text-sub">학교 생활을 위한 유용한 기능 모음</p>
         </div>
         <div className="relative flex-shrink-0">
-          <ThemeSelector />
-          {/* 다크 모드 출시 안내 — 처음 한 번, 3초만 떴다 사라진다(언제 뜨고 지는지는 useCoachmark가 정함).
-              모양은 셔틀 '이 출발지가 맞나요?' 말풍선과 같고, 라이트에선 그보다 밝은 회색(slate-500)을 쓴다. 버튼을 바로 눌러볼 수 있게 터치는 막지 않는다 */}
-          {darkModeCoachmark.state !== 'hidden' && (
-            <div
-              role="status"
-              onAnimationEnd={darkModeCoachmark.onAnimationEnd}
-              className={`absolute right-0 top-full mt-2 z-40 w-max pointer-events-none ${darkModeCoachmark.state === 'visible' ? '[animation:fadeIn_0.3s_ease-out]' : '[animation:fadeOut_0.4s_ease-in_forwards]'}`}
-            >
-              <div className="relative whitespace-nowrap bg-slate-500/95 dark:bg-[rgba(71,85,105,0.95)] text-white text-[12px] font-bold px-3.5 py-2.5 rounded-card shadow-[0_12px_24px_-6px_rgba(0,0,0,0.3)] backdrop-blur-sm">
-                누르면 다크 모드가 돼요!
-                {/* 꼬리 — 위의 테마 버튼 가운데를 가리킨다. 색은 말풍선 본체와 같아야 한다 */}
-                <span className="absolute bottom-full right-[43px] w-0 h-0 border-[6px] border-transparent border-b-slate-500/95 dark:border-b-[rgba(71,85,105,0.95)]" />
-              </div>
-            </div>
-          )}
+          <ThemeSelector onOpen={darkModeCoachmark.dismiss} />
+          {/* 다크 모드 출시 안내 — 처음 한 번, 3초만 떴다 사라진다(언제 뜨고 지는지는 useCoachmark가 정함). */}
+          <ThemeHintBubble
+            state={darkModeCoachmark.state}
+            message="누르면 다크 모드가 돼요!"
+            onAnimationEnd={darkModeCoachmark.onAnimationEnd}
+          />
         </div>
       </div>
 
