@@ -148,7 +148,7 @@ export function PrinterSheet({ printers, loading, error, origin, expanded, onTog
   if (selected) {
     return (
       <StandardBottomSheet height={PRINTER_DETAIL_CSS}>
-        <div className="flex items-center gap-3 px-4 pt-4 pb-3 border-b border-[#f1f5f9]">
+        <div className="flex items-center gap-3 px-4 pt-4 pb-3 border-b border-slate-100">
           <span className="text-2xl flex-shrink-0">🖨️</span>
           {/* 이름이 길면 이름만 말줄임되고 상태 뱃지는 항상 이름 바로 뒤에 붙어 보인다 */}
           <div className="flex-1 min-w-0 flex items-center gap-1.5">
@@ -174,7 +174,7 @@ export function PrinterSheet({ printers, loading, error, origin, expanded, onTog
               위쪽 옅은 선(헤더 구분선과 같은 색)으로 '정보'와 '제보 입구'를 나눈다 */}
           <button
             onClick={onReportEdit}
-            className="!mt-3 w-full h-12 px-0.5 border-t border-[#f1f5f9] flex items-center justify-end gap-1.5 [-webkit-tap-highlight-color:transparent] active:scale-[0.98] transition-transform"
+            className="!mt-3 w-full h-12 px-0.5 border-t border-slate-100 flex items-center justify-end gap-1.5 [-webkit-tap-highlight-color:transparent] active:scale-[0.98] transition-transform"
           >
             {/* 질문·버튼 모두 아이콘 없이 글자만 — 시트 안이라 정보 줄들 사이에서 튀지 않게
                 (플로팅 배너는 PrinterReportContent 그대로 — 이 버튼만 따로 그린다) */}
@@ -183,7 +183,7 @@ export function PrinterSheet({ printers, loading, error, origin, expanded, onTog
             <span className="min-w-0 text-[12px] font-semibold text-text-main leading-snug truncate">
               {selected.notes && selected.price && selected.paymentMethod ? '틀린 정보가 있나요?' : '추가할 정보가 있나요?'}
             </span>
-            <span className="flex-shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-primary/[0.06] text-primary">
+            <span className="flex-shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-primary/[0.06] dark:bg-primary/30 text-primary">
               제보하기
             </span>
           </button>
@@ -204,7 +204,7 @@ export function PrinterSheet({ printers, loading, error, origin, expanded, onTog
       onToggleExpand={onToggleExpand}
       emoji="🖨️"
       title="프린터"
-      countColorClass="text-[#475569]"
+      countColorClass="text-slate-600"
       emptyText="표시할 프린터가 없어요"
       onSelect={onSelect}
       renderLabel={(p) => (

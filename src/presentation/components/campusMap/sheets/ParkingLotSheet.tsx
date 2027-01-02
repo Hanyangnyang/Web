@@ -36,7 +36,7 @@ export function ParkingLotSheet({ lots, origin, expanded, onToggleExpand, select
   if (selected) {
     return (
       <StandardBottomSheet height={toCssHeight(PARKING_DETAIL_FRACTION)}>
-        <div className="flex items-center gap-3 px-4 pt-4 pb-3 border-b border-[#f1f5f9]">
+        <div className="flex items-center gap-3 px-4 pt-4 pb-3 border-b border-slate-100">
           <span className="text-2xl flex-shrink-0">🅿️</span>
           <div className="flex-1 min-w-0">
             <span className="block text-[16px] font-extrabold text-text-main truncate">{selected.name}</span>
@@ -75,7 +75,7 @@ export function ParkingLotSheet({ lots, origin, expanded, onToggleExpand, select
       onToggleExpand={onToggleExpand}
       emoji="🅿️"
       title="주차장"
-      countColorClass="text-[#475569]"
+      countColorClass="text-slate-600"
       emptyText="표시할 주차장이 없어요"
       onSelect={onSelect}
       renderLabel={(l) => (

@@ -12,17 +12,18 @@ import { ErrorBoundary } from '../common/ErrorBoundary.js';
 import { CardFallback } from '../common/CardFallback.js';
 import styles from './GymView.module.css';
 
+// 값은 Tailwind 팔레트의 50(배경)·700(글자)·100(테두리)과 같다 — 테마 변수를 써서 다크모드에서 함께 바뀐다
 const COLORS: Record<string, { bg: string; text: string; border: string }> = {
-  orange: { bg: '#FFF7ED', text: '#C2410C', border: '#FFEDD5' },
-  teal:   { bg: '#F0FDFA', text: '#0F766E', border: '#CCFBF1' },
-  green:  { bg: '#F7FEE7', text: '#4D7C0F', border: '#ECFCCB' },
-  blue:   { bg: '#EFF6FF', text: '#1D4ED8', border: '#DBEAFE' },
-  red:    { bg: '#FEF2F2', text: '#B91C1C', border: '#FEE2E2' },
-  purple: { bg: '#FAF5FF', text: '#7E22CE', border: '#F3E8FF' },
-  pink:   { bg: '#FDF2F8', text: '#BE185D', border: '#FCE7F3' },
-  amber:  { bg: '#FFFBEB', text: '#B45309', border: '#FEF3C7' },
-  sky:    { bg: '#F0F9FF', text: '#0369A1', border: '#E0F2FE' },
-  indigo: { bg: '#EEF2FF', text: '#4338CA', border: '#E0E7FF' },
+  orange: { bg: 'rgb(var(--orange-50))', text: 'rgb(var(--orange-700-fg))', border: 'rgb(var(--orange-100))' },
+  teal:   { bg: 'rgb(var(--teal-50))', text: 'rgb(var(--teal-700-fg))', border: 'rgb(var(--teal-100))' },
+  green:  { bg: 'rgb(var(--lime-50))', text: 'rgb(var(--lime-700-fg))', border: 'rgb(var(--lime-100))' },
+  blue:   { bg: 'rgb(var(--blue-50))', text: 'rgb(var(--blue-700-fg))', border: 'rgb(var(--blue-100))' },
+  red:    { bg: 'rgb(var(--red-50))', text: 'rgb(var(--red-700-fg))', border: 'rgb(var(--red-100))' },
+  purple: { bg: 'rgb(var(--purple-50))', text: 'rgb(var(--purple-700-fg))', border: 'rgb(var(--purple-100))' },
+  pink:   { bg: 'rgb(var(--pink-50))', text: 'rgb(var(--pink-700-fg))', border: 'rgb(var(--pink-100))' },
+  amber:  { bg: 'rgb(var(--amber-50))', text: 'rgb(var(--amber-700-fg))', border: 'rgb(var(--amber-100))' },
+  sky:    { bg: 'rgb(var(--sky-50))', text: 'rgb(var(--sky-700-fg))', border: 'rgb(var(--sky-100))' },
+  indigo: { bg: 'rgb(var(--indigo-50))', text: 'rgb(var(--indigo-700-fg))', border: 'rgb(var(--indigo-100))' },
 };
 const CELL_COLOR_KEYS = Object.keys(COLORS);
 
@@ -172,11 +173,11 @@ export function GymView({ onBack }: GymViewProps) {
             <div className="flex items-center gap-2 mb-1">
               <h1 className="text-xl font-bold text-text-main m-0">체대 헬스장</h1>
 
-              {/* 기간 선택 드롭다운 */}
+              {/* 기간 선택 드롭다운 — 라이트의 옅은 남색 배경은 다크에서 거의 안 보여서, 다크에선 밝은 파랑을 더 진하게 깐다 */}
               <div className="relative inline-block select-none" ref={dropdownRef}>
                 <button
                   onClick={() => setDropdownOpen(p => !p)}
-                  className="bg-[rgba(14,74,132,0.08)] text-primary text-[0.68rem] font-black px-2.5 py-1 rounded-card uppercase flex items-center gap-1 transition-all active:scale-95 duration-100 hover:bg-[rgba(14,74,132,0.14)]"
+                  className="bg-[rgba(14,74,132,0.08)] dark:bg-primary/30 text-primary text-[0.68rem] font-black px-2.5 py-1 rounded-card uppercase flex items-center gap-1 transition-all active:scale-95 duration-100 hover:bg-[rgba(14,74,132,0.14)] dark:hover:bg-primary/40"
                 >
                   <span>{currentPeriod.title}</span>
                   <ChevronDown size={11} className={`text-primary transition-transform duration-200 ${dropdownOpen ? 'rotate-180' : ''}`} />

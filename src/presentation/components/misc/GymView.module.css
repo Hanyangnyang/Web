@@ -25,8 +25,14 @@
 }
 
 .emptyCell {
-  background-image: radial-gradient(#e2e8f0 0.4px, transparent 0.4px);
+  background-image: radial-gradient(rgb(var(--slate-200)) 0.4px, transparent 0.4px);
   background-size: 8px 8px;
+}
+
+/* 다크모드: 어두운 칸 위에서는 점이 또렷하게 도드라져 눈이 어지러워서, 같은 무늬를 옅게(55%) 깐다.
+   라이트는 거의 안 보이는 옅은 질감이라 그대로 */
+:global(.dark) .emptyCell {
+  background-image: radial-gradient(rgb(var(--slate-200) / 0.55) 0.4px, transparent 0.4px);
 }
 
 .timeCell {
@@ -41,8 +47,8 @@
   top: 0;
   left: 50%;
   padding: 0 0.2rem;
-  color: var(--color-text-sub, #64748b);
-  background: #fff;
+  color: rgb(var(--slate-500-fg));
+  background: rgb(var(--card));
   font-size: 0.65rem;
   font-weight: 700;
   line-height: 1;

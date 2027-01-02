@@ -22,7 +22,7 @@ const NOTE_MAX_LENGTH = 200;
 
 // 입력칸 공통 규격 — 기존 캠퍼스맵 제보 textarea(CampusFeedbackModal)와 같은 배경·테두리·포커스색
 const INPUT_CLASS =
-  'w-full h-10 bg-surface border border-[#e2e8f0] rounded-xl px-3 text-sm text-text-main placeholder-text-hint outline-none focus:border-primary';
+  'w-full h-10 bg-surface border border-slate-200 rounded-xl px-3 text-sm text-text-main placeholder-text-hint outline-none focus:border-primary';
 
 // 칸 위 라벨 — 필수 칸은 빨간 *, 선택 칸은 흐린 '(선택)'을 라벨 옆에 붙인다
 type FieldMark = 'required' | 'optional';
@@ -50,7 +50,7 @@ function Field({ label, mark, children }: { label: string; mark: FieldMark; chil
 // 가격 칸 하나 — 앞에 '흑백/컬러', 뒤에 '원'을 칸 안에 붙여 숫자만 치면 되게 한다
 function PriceInput({ tag, value, onChange }: { tag: string; value: string; onChange: (v: string) => void }) {
   return (
-    <div className="flex-1 min-w-0 flex items-center h-10 bg-surface border border-[#e2e8f0] rounded-xl px-3 gap-1.5 focus-within:border-primary">
+    <div className="flex-1 min-w-0 flex items-center h-10 bg-surface border border-slate-200 rounded-xl px-3 gap-1.5 focus-within:border-primary">
       <span className="flex-shrink-0 text-[12px] font-bold text-text-main">{tag}</span>
       <input
         value={value}

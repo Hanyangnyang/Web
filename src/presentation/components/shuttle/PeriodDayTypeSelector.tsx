@@ -103,7 +103,7 @@ export function PeriodDayTypeSelector({ isFullMode, fullPeriod, setFullPeriod, f
 
       {open && (
         <div className="absolute top-[calc(100%+6px)] right-0 w-[190px] bg-white border border-slate-200 rounded-card shadow-[0_16px_40px_rgba(0,0,0,0.18)] overflow-hidden z-[200] [animation:sttDropIn_0.18s_cubic-bezier(0.16,1,0.3,1)]">
-          <div className="flex relative" style={{ height: 36 * 3, background: 'white' }}>
+          <div className="flex relative" style={{ height: 36 * 3, background: 'rgb(var(--card))' }}>
             {/* 선택 하이라이트 바 (알림 설정과 동일) */}
             <div style={{
               position: 'absolute',
@@ -139,7 +139,7 @@ export function PeriodDayTypeSelector({ isFullMode, fullPeriod, setFullPeriod, f
                     justifyContent: 'center',
                     fontSize: 14,
                     fontWeight: localPeriod === p ? 700 : 400,
-                    color: localPeriod === p ? '#1e293b' : '#d1d5db',
+                    color: localPeriod === p ? 'rgb(var(--slate-800-fg))' : 'rgb(var(--gray-300-fg))',
                     transition: 'all 0.2s',
                     cursor: 'pointer'
                   }}
@@ -177,7 +177,7 @@ export function PeriodDayTypeSelector({ isFullMode, fullPeriod, setFullPeriod, f
                       justifyContent: 'center',
                       fontSize: 14,
                       fontWeight: isSelected ? 700 : 400,
-                      color: isSelected ? '#1e293b' : '#d1d5db',
+                      color: isSelected ? 'rgb(var(--slate-800-fg))' : 'rgb(var(--gray-300-fg))',
                       transition: 'all 0.2s',
                       cursor: 'pointer'
                     }}

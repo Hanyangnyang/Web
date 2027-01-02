@@ -20,7 +20,7 @@ const ROUTE_STYLE: Record<string, string> = {
   d: 'bg-[rgba(14,74,132,0.08)] text-primary',
   c: 'bg-[rgba(39,174,96,0.08)] text-success',
   dy: 'bg-[rgba(243,156,18,0.08)] text-warning-dark text-[9px] tracking-[-0.2px]',
-  ja: 'bg-[rgba(253,224,71,0.2)] text-[#854d0e]',
+  ja: 'bg-[rgba(253,224,71,0.2)] text-[#854d0e] dark:text-yellow-200',
 };
 
 // 시간표를 아직 못 받아왔을 때 실제 행과 같은 모양으로 자리를 채워두는 스켈레톤 (WeatherCard의 WeatherSkeleton과 동일한 패턴)
@@ -184,8 +184,8 @@ export function TimetableRow({ row, lineId, isNext, isLast, isPast, subwayArriva
     <div
       ref={elementRef}
       className={`flex items-stretch relative transition-all duration-300 select-none ${fullModeActiveStyle || 'border-b border-slate-100'} ${!isFullMode && isNext ? 'bg-white shadow-[inset_5px_0_0_0_#0E4A84] z-[20] cursor-pointer active:bg-slate-100' :
-        !isFullMode && isPast ? 'opacity-55 bg-[#f8fafc] cursor-pointer active:bg-slate-100' :
-          isFullMode ? 'bg-[#fdfdfe]' : 'bg-[#fdfdfe] cursor-pointer active:bg-slate-100'
+        !isFullMode && isPast ? 'opacity-55 bg-slate-50 cursor-pointer active:bg-slate-100' :
+          isFullMode ? 'bg-[#fdfdfe] dark:bg-white' : 'bg-[#fdfdfe] dark:bg-white cursor-pointer active:bg-slate-100'
         }`}
       onClick={() => {
         if (!isFullMode) setShowRowRelative(p => !p);

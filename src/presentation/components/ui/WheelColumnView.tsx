@@ -44,7 +44,7 @@ export const WheelColumnView = forwardRef<HTMLDivElement, WheelColumnViewProps>(
             justifyContent: 'center',
             fontSize: 14,
             fontWeight: idx === liveIndex ? 700 : 400,
-            color: idx === liveIndex ? '#1e293b' : '#d1d5db',
+            color: idx === liveIndex ? 'rgb(var(--slate-800-fg))' : 'rgb(var(--gray-300-fg))',
             userSelect: 'none',
           }}
         >

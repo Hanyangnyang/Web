@@ -93,14 +93,14 @@ export function PublicBusSection({
           ))}
       </div>
 
-      {/* 수동 새로고침 버튼 */}
+      {/* 수동 새로고침 버튼 — 다크에선 카드색 바탕이 배경에 묻혀서, 파란 바탕 + 흰 아이콘으로 띄운다 */}
       <button
         onClick={handleManualRefresh}
         disabled={isManualRefreshing}
         aria-label="버스 도착정보 새로고침"
-        className="fixed bottom-[calc(24px+64px+24px+env(safe-area-inset-bottom))] right-[max(2.75rem,calc(50%-168px))] w-12 h-12 rounded-full bg-white border-[1.5px] border-primary/40 shadow-[0_4px_16px_rgba(0,0,0,0.12)] flex items-center justify-center z-[999] cursor-pointer transition-transform duration-150 active:scale-90 disabled:cursor-not-allowed"
+        className="fixed bottom-[calc(24px+64px+24px+env(safe-area-inset-bottom))] right-[max(2.75rem,calc(50%-168px))] w-12 h-12 rounded-full bg-white dark:bg-primary border-[1.5px] border-primary/40 dark:border-transparent shadow-[0_4px_16px_rgba(0,0,0,0.12)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.45)] flex items-center justify-center z-[999] cursor-pointer transition-transform duration-150 active:scale-90 disabled:cursor-not-allowed"
       >
-        <RefreshCw size={20} className={`text-primary ${isManualRefreshing ? 'animate-spin' : ''}`} />
+        <RefreshCw size={20} className={`text-primary dark:text-white ${isManualRefreshing ? 'animate-spin' : ''}`} />
       </button>
     </div>
   );

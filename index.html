@@ -22,6 +22,17 @@
     <!-- user-scalable=no·maximum-scale=1: 네이티브 앱 느낌 + iOS 입력창 포커스 시 자동 확대 방지 (접근성 감점은 감수한 트레이드오프)
          viewport-fit=cover: 노치 영역까지 화면 사용 → CSS의 env(safe-area-inset-*)으로 여백 처리 -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <!-- 다크모드: 첫 페인트 전에 <html class="dark">를 붙여 흰 화면이 번쩍이는 걸 막는다.
+         'dark'이거나 'auto'면서 기기가 다크모드일 때만 적용 — 저장 값이 없으면 라이트.
+         저장 키(theme_preference)와 판정 규칙은 src/lib/theme.ts와 같아야 한다 -->
+    <script>
+      try {
+        var t = localStorage.getItem('theme_preference');
+        if (t === 'dark' || (t === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
     <title>하냥냥</title>
     <meta
       name="description"

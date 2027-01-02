@@ -35,6 +35,9 @@ declare global {
   }
 }
 
+// 기타탭의 다크 모드 버튼을 알리는 NEW 뱃지를 이미 봤는지(= 기타탭에 한 번 들어갔는지) 기기에 남기는 키
+const DARK_MODE_NEW_SEEN_KEY = 'dark_mode_new_seen';
+
 // PlaylistView 루트의 fadeIn(0.25s)이 끝날 때까지 떠나는 탭을 밑에 깔아두는 시간 — 애니메이션보다 살짝 길게 잡아 끝까지 겹쳐 보이게 함
 const PLAYLIST_FADE_MS = 300;
 
@@ -300,6 +303,22 @@ function MainLayout() {
     return () => { handle?.remove(); };
   }, [isApp, routeFromParams]);
 
+  // 다크 모드 출시 안내: 기타탭에 한 번 들어가기 전까지 하단 내비의 기타탭에 NEW 뱃지를 띄운다.
+  // 탭 전환 경로가 여러 곳(탭 클릭·딥링크·푸시)이라 핸들러가 아니라 activeTab 값 자체를 보고 내린다
+  const [showDarkModeNew, setShowDarkModeNew] = useState(() => {
+    try {
+      return localStorage.getItem(DARK_MODE_NEW_SEEN_KEY) === null;
+    } catch {
+      // 저장소를 못 쓰면 매번 뜨는 것보다 안 뜨는 쪽이 덜 거슬림
+      return false;
+    }
+  });
+  if (showDarkModeNew && activeTab === 'misc') setShowDarkModeNew(false);
+  useEffect(() => {
+    if (activeTab !== 'misc') return;
+    try { localStorage.setItem(DARK_MODE_NEW_SEEN_KEY, '1'); } catch { /* 부가 안내라 저장 실패는 조용히 무시 */ }
+  }, [activeTab]);
+
   // 4. 탭 클릭 핸들러 — chip은 배너 등에서 캠퍼스맵의 특정 칩(예: 오픈스페이스)까지, box는 기타탭의
   // 특정 서브뷰(예: 헬스장)까지 지정하고 싶을 때만 넘어온다.
   // 이미 그 탭에 있는 상태에서 다시 눌러도 값은 바뀌어야 하므로 재클릭 얼리 리턴보다 먼저 처리한다
@@ -420,7 +439,7 @@ function MainLayout() {
             )}
           </div>
         </div>
-        <BottomNav activeTab={activeTab} setActiveTab={handleTabChange} />
+        <BottomNav activeTab={activeTab} setActiveTab={handleTabChange} showMiscNew={showDarkModeNew} />
       </div>
     </>
   );

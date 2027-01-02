@@ -9,7 +9,7 @@ export function PlaylistViewSkeleton({ onBack }: { onBack: () => void }) {
   return (
     <div
       className="fixed inset-0 z-[1001] overflow-hidden mx-auto w-full max-w-app px-4"
-      style={{ backgroundColor: '#FFFFFF', animation: 'fadeIn 0.25s ease-out', top, paddingTop: '1.5rem' }}
+      style={{ backgroundColor: 'rgb(var(--card))', animation: 'fadeIn 0.25s ease-out', top, paddingTop: '1.5rem' }}
     >
       <div aria-hidden className="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-app z-[200] bg-white" style={{ height: 'env(safe-area-inset-top, 0px)' }} />
       <MiscSubViewHeader

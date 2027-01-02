@@ -15,3 +15,12 @@
   bottom: 100%;
   border-bottom-color: rgba(33, 37, 41, 0.9);
 }
+
+/* 다크모드: 어두운 배경에서 묻히지 않게 말풍선을 밝은 회색으로 — 본체 색(StopSelector.tsx의 dark:bg-…)과 같아야 한다 */
+:global(.dark) .tooltip.top::after {
+  border-top-color: rgba(71, 85, 105, 0.95);
+}
+
+:global(.dark) .tooltip.bottom::after {
+  border-bottom-color: rgba(71, 85, 105, 0.95);
+}

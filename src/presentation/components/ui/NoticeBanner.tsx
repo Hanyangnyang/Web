@@ -19,9 +19,11 @@ interface NoticeBannerProps {
   visibleSpacingClass?: string;
 }
 
+// 옅은 남색 배경(배너 4%, 버튼 6%)은 어두운 화면에서 거의 안 보여서, 다크에선 밝은 파랑을 더 진하게 깐다.
+// 배너는 화면 폭을 다 차지해서 버튼(30%)만큼 올리면 무겁고 안의 버튼이 묻힌다 → 배너는 그 절반(15%)
 const VARIANT_STYLE = {
-  info: { container: 'bg-primary/[0.04] border-primary/10', icon: 'text-primary', button: 'bg-primary/[0.06] text-primary' },
-  plain: { container: 'bg-white border-slate-200', icon: 'text-primary', button: 'bg-primary/[0.06] text-primary' },
+  info: { container: 'bg-primary/[0.04] dark:bg-primary/15 border-primary/10 dark:border-primary/30', icon: 'text-primary', button: 'bg-primary/[0.06] dark:bg-primary/30 text-primary' },
+  plain: { container: 'bg-white border-slate-200', icon: 'text-primary', button: 'bg-primary/[0.06] dark:bg-primary/30 text-primary' },
   error: { container: 'bg-error/[0.06] border-error/60', icon: 'text-error', button: 'bg-error/90 text-white shadow-[0_4px_12px_rgba(239,68,68,0.2)]' },
 };
 

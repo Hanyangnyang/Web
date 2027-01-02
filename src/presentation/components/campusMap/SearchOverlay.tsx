@@ -84,7 +84,7 @@ export function SearchOverlay({ onClose, onSelect, onSelectBuilding }: Props) {
   return (
     <div className="absolute inset-0 z-30 bg-white flex flex-col">
       {/* 검색 입력 헤더 */}
-      <div className="flex items-center gap-2 px-3 py-3 border-b border-[#f1f5f9]">
+      <div className="flex items-center gap-2 px-3 py-3 border-b border-slate-100">
         <button
           onClick={onClose}
           className="p-1.5 [-webkit-tap-highlight-color:transparent] active:scale-90 transition-transform"
@@ -223,7 +223,7 @@ export function SearchOverlay({ onClose, onSelect, onSelectBuilding }: Props) {
               <button
                 onClick={handleReport}
                 disabled={reporting}
-                className="mt-4 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#0E4A84] text-white text-[13px] font-bold active:scale-[0.96] transition-transform disabled:opacity-60"
+                className="mt-4 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-primary text-white text-[13px] font-bold active:scale-[0.96] transition-transform disabled:opacity-60"
               >
                 <Send size={13} />
                 {reporting ? '전송 중…' : `'${trimmed}' 제보하기`}

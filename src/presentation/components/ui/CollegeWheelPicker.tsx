@@ -91,7 +91,7 @@ export function CollegeWheelPicker({ options, value, onChange, triggerClassName,
       </button>
 
       {open && (
-        <div className={`absolute top-[calc(100%+6px)] right-0 ${panelWidthClassName} bg-white border border-[#e2e8f0] rounded-card shadow-[0_16px_40px_rgba(0,0,0,0.18)] overflow-hidden z-[200] [animation:sttDropIn_0.18s_cubic-bezier(0.16,1,0.3,1)]`}>
+        <div className={`absolute top-[calc(100%+6px)] right-0 ${panelWidthClassName} bg-white border border-slate-200 rounded-card shadow-[0_16px_40px_rgba(0,0,0,0.18)] overflow-hidden z-[200] [animation:sttDropIn_0.18s_cubic-bezier(0.16,1,0.3,1)]`}>
           <div className="relative" style={{ height: ITEM_HEIGHT * VISIBLE_COUNT }}>
             {/* 선택 하이라이트 바 */}
             <div
@@ -119,7 +119,7 @@ export function CollegeWheelPicker({ options, value, onChange, triggerClassName,
                     height: ITEM_HEIGHT, scrollSnapAlign: 'center',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     fontSize: 13, fontWeight: localValue === o.id ? 700 : 400,
-                    color: localValue === o.id ? '#1e293b' : '#cbd5e1',
+                    color: localValue === o.id ? 'rgb(var(--slate-800-fg))' : 'rgb(var(--slate-300-fg))',
                     transition: 'all 0.2s', cursor: 'pointer', padding: '0 10px', textAlign: 'center',
                   }}
                   onClick={() => {

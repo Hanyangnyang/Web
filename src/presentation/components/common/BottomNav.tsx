@@ -23,12 +23,14 @@ const TABS = [
 interface BottomNavProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
+  // 기타탭에 새 기능이 생겼음을 알리는 NEW 뱃지 — 언제 보일지는 App이 정한다
+  showMiscNew?: boolean;
 }
 
 const LONG_PRESS_MS = 250;
 const DRAG_START_PX = 8;
 
-export function BottomNav({ activeTab, setActiveTab }: BottomNavProps) {
+export function BottomNav({ activeTab, setActiveTab, showMiscNew = false }: BottomNavProps) {
   const activeIndex = TABS.findIndex((tab) => tab.key === activeTab);
 
   // 꾹 누르거나 옆으로 밀면 캡슐을 손가락으로 끌고 다니다가, 손을 뗀 칸의 탭으로 전환
@@ -87,9 +89,9 @@ export function BottomNav({ activeTab, setActiveTab }: BottomNavProps) {
 
   return (
     // 바깥 위치·크기(bottom-24px + h-16)는 sheetMetrics.ts의 88px 여백 계산과 맞물려 있어 유지
-    <div className="fixed bottom-[calc(24px+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 w-[calc(100%-4rem)] max-w-[360px] h-16 p-1.5 rounded-full z-[1000] bg-white/10 backdrop-blur-[10px] backdrop-saturate-[1.8] border border-white/50 shadow-[0_8px_32px_rgba(15,23,42,0.14),0_2px_6px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.9),inset_0_-1px_1px_rgba(255,255,255,0.35)]">
-      {/* 유리 표면 위쪽의 반사광 */}
-      <div className="pointer-events-none absolute inset-0 rounded-full bg-[linear-gradient(180deg,rgba(255,255,255,0.25)_0%,rgba(255,255,255,0.03)_45%,rgba(255,255,255,0)_100%)]" />
+    <div className="fixed bottom-[calc(24px+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 w-[calc(100%-4rem)] max-w-[360px] h-16 p-1.5 rounded-full z-[1000] bg-white/10 backdrop-blur-[10px] backdrop-saturate-[1.8] border border-white/50 shadow-[0_8px_32px_rgba(15,23,42,0.14),0_2px_6px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.9),inset_0_-1px_1px_rgba(255,255,255,0.35)] dark:border-white/10 dark:shadow-[0_8px_32px_rgba(0,0,0,0.4),0_2px_6px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.1),inset_0_-1px_1px_rgba(255,255,255,0.03)]">
+      {/* 유리 표면 위쪽의 반사광 — 다크에서는 흰 띠가 도드라져서 약하게 */}
+      <div className="pointer-events-none absolute inset-0 rounded-full bg-[linear-gradient(180deg,rgba(255,255,255,0.25)_0%,rgba(255,255,255,0.03)_45%,rgba(255,255,255,0)_100%)] dark:opacity-25" />
 
       <div
         ref={rowRef}
@@ -103,10 +105,10 @@ export function BottomNav({ activeTab, setActiveTab }: BottomNavProps) {
         {/* 선택된 탭 뒤에서 미끄러지는 물방울 캡슐 — 드래그 중엔 손가락을 바로 따라오고 살짝 부풀어 오름 */}
         {(activeIndex >= 0 || dragX !== null) && (
           <div
-            className={`pointer-events-none absolute inset-y-0 left-0 rounded-full border border-white/70 ${
+            className={`pointer-events-none absolute inset-y-0 left-0 rounded-full border border-white/70 dark:border-white/[0.14] ${
               dragX === null
-                ? 'bg-white/35 shadow-[0_4px_14px_rgba(15,23,42,0.12),inset_0_1px_1px_rgba(255,255,255,1),inset_0_-2px_6px_rgba(14,74,132,0.08)] transition-transform duration-500 ease-[cubic-bezier(0.34,1.4,0.64,1)]'
-                : 'bg-white/50 shadow-[0_8px_24px_rgba(15,23,42,0.18),inset_0_1px_1px_rgba(255,255,255,1)] transition-[background-color] duration-200'
+                ? 'bg-white/35 shadow-[0_4px_14px_rgba(15,23,42,0.12),inset_0_1px_1px_rgba(255,255,255,1),inset_0_-2px_6px_rgba(14,74,132,0.08)] dark:bg-[rgba(255,255,255,0.07)] dark:shadow-[0_4px_14px_rgba(0,0,0,0.3),inset_0_1px_1px_rgba(255,255,255,0.12)] transition-transform duration-500 ease-[cubic-bezier(0.34,1.4,0.64,1)]'
+                : 'bg-white/50 shadow-[0_8px_24px_rgba(15,23,42,0.18),inset_0_1px_1px_rgba(255,255,255,1)] dark:bg-[rgba(255,255,255,0.12)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.4),inset_0_1px_1px_rgba(255,255,255,0.16)] transition-[background-color] duration-200'
             }`}
             style={{
               width: `${100 / TABS.length}%`,
@@ -123,6 +125,9 @@ export function BottomNav({ activeTab, setActiveTab }: BottomNavProps) {
               hoverIndex === index ? 'text-hyu-blue-light' : 'text-slate-600'
             }`}
           >
+            {key === 'misc' && showMiscNew && (
+              <span className="pointer-events-none absolute -top-2 right-0 whitespace-nowrap rounded-full bg-red-500 px-2 py-[4px] text-[9px] font-extrabold leading-none text-white shadow-sm">NEW</span>
+            )}
             {icon}
             <span className="text-[0.65rem] font-semibold whitespace-nowrap">{label}</span>
           </div>

@@ -77,7 +77,7 @@ export function StoreSheet({ stores, loading, error, onRetry, title, college, on
         {/* 헤더 — 업체명·단과대명 모두 최소 4글자는 보이도록(min-w) 보호. 카카오맵 버튼·단과대 드롭다운은
             공간이 부족하면 먼저 줄어들고(flex-shrink 허용 + 내부 라벨 truncate), 둘을 한 그룹으로 묶어서
             그 사이 간격만 따로(gap-1.5) 좁게 줄 수 있게 함 */}
-        <div className="flex items-center gap-3 px-4 pt-4 pb-3 border-b border-[#f1f5f9]">
+        <div className="flex items-center gap-3 px-4 pt-4 pb-3 border-b border-slate-100">
           <span className="text-2xl flex-shrink-0">{selected.emoji || CATEGORY_META[selected.category].emoji}</span>
           <div className="flex-1 min-w-0 flex items-center">
             <span className="min-w-[64px] text-[16px] font-extrabold text-text-main truncate">{selected.name}</span>
@@ -87,7 +87,7 @@ export function StoreSheet({ stores, loading, error, onRetry, title, college, on
               <button
                 type="button"
                 onClick={() => { void openKakaoMap(kakaoMapUrl); }}
-                className="min-w-0 flex items-center gap-1 text-[11px] font-bold text-[#3C1E1E] bg-[#FEE500]/25 rounded-lg px-2 py-1.5 active:bg-[#FEE500]/40 transition-colors [-webkit-tap-highlight-color:transparent]"
+                className="min-w-0 flex items-center gap-1 text-[11px] font-bold text-[#3C1E1E] bg-[#FEE500]/25 dark:bg-[#FFF9BF] rounded-lg px-2 py-1.5 active:bg-[#FEE500]/40 dark:active:bg-[#FFF599] transition-colors [-webkit-tap-highlight-color:transparent]"
               >
                 <span className="truncate">카카오맵</span>
                 <ExternalLink size={11} className="flex-shrink-0" />
@@ -97,7 +97,7 @@ export function StoreSheet({ stores, loading, error, onRetry, title, college, on
               options={COLLEGE_OPTIONS}
               value={college}
               onChange={onCollegeChange}
-              triggerClassName="min-w-[64px] max-w-[76px] flex items-center gap-1 text-[11px] font-bold text-text-main bg-surface border border-[#e2e8f0] rounded-lg pl-2 pr-1.5 py-1.5"
+              triggerClassName="min-w-[64px] max-w-[76px] flex items-center gap-1 text-[11px] font-bold text-text-main bg-surface border border-slate-200 rounded-lg pl-2 pr-1.5 py-1.5"
             />
           </div>
           <button
@@ -171,14 +171,14 @@ export function StoreSheet({ stores, loading, error, onRetry, title, college, on
             className="text-left text-[13px] font-extrabold text-text-main [-webkit-tap-highlight-color:transparent]"
             onClick={() => onToggleExpand(!expanded)}
           >
-            {title} <span className="text-[#0E4A84]">{stores.length}</span>곳
+            {title} <span className="text-primary">{stores.length}</span>곳
           </button>
           <CollegeWheelPicker
             options={COLLEGE_OPTIONS}
             value={college}
             onChange={onCollegeChange}
             onOpen={() => onToggleExpand(true)}
-            triggerClassName="flex-shrink-0 flex items-center gap-1 max-w-[150px] text-[11px] font-bold text-text-main bg-surface border border-[#e2e8f0] rounded-lg pl-2 pr-1.5 py-1.5"
+            triggerClassName="flex-shrink-0 flex items-center gap-1 max-w-[150px] text-[11px] font-bold text-text-main bg-surface border border-slate-200 rounded-lg pl-2 pr-1.5 py-1.5"
           />
         </div>
       </SheetHandle>
@@ -214,7 +214,7 @@ export function StoreSheet({ stores, loading, error, onRetry, title, college, on
               key={store.id}
               onClick={() => onSelect(store)}
               className={`w-full flex items-center gap-3 px-4 py-3 text-left active:bg-slate-50 [-webkit-tap-highlight-color:transparent] ${
-                idx > 0 ? 'border-t border-[#f1f5f9]' : ''
+                idx > 0 ? 'border-t border-slate-100' : ''
               }`}
             >
               <span className="text-xl flex-shrink-0">{store.emoji || CATEGORY_META[store.category].emoji}</span>

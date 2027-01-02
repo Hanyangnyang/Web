@@ -154,7 +154,7 @@ export function ClubView({ onBack, scrollToClubId, onScrollToClubIdHandled }: Cl
         }}
       >
         <div
-          className="sticky z-20 -mx-4 bg-surface/90 backdrop-blur-xl px-4 pb-2 rounded-b-xl border-b border-[#e2e8f0]/50 shadow-[0_4px_12px_rgba(0,0,0,0.03)]"
+          className="sticky z-20 -mx-4 bg-surface/90 backdrop-blur-xl px-4 pb-2 rounded-b-xl border-b border-slate-200/50 shadow-[0_4px_12px_rgba(0,0,0,0.03)]"
           style={{ top: `calc(-1 * (${scrollTopPadding}))`, marginTop: `calc(-1 * (${scrollTopPadding}))`, paddingTop: scrollTopPadding }}
         >
           <div className="-mb-4 pb-2">
@@ -174,7 +174,7 @@ export function ClubView({ onBack, scrollToClubId, onScrollToClubIdHandled }: Cl
               )}
             />
           </div>
-          <div className="flex items-center gap-2.5 mb-2 bg-white border border-[#e2e8f0] rounded-card px-3.5 py-2.5 shadow-[0_2px_4px_rgba(0,0,0,0.03)] transition-all focus-within:border-primary focus-within:shadow-[0_0_0_3px_rgba(14,74,132,0.1)]">
+          <div className="flex items-center gap-2.5 mb-2 bg-white border border-slate-200 rounded-card px-3.5 py-2.5 shadow-[0_2px_4px_rgba(0,0,0,0.03)] transition-all focus-within:border-primary focus-within:shadow-[0_0_0_3px_rgba(14,74,132,0.1)]">
             <Search size={16} className="text-text-hint flex-shrink-0" />
             <input
               type="search"
@@ -202,7 +202,7 @@ export function ClubView({ onBack, scrollToClubId, onScrollToClubIdHandled }: Cl
                 type="button"
                 onClick={() => setActiveCategory(category)}
                 aria-pressed={activeCategory === category}
-                className={`flex-shrink-0 flex items-center gap-1 px-3 py-[7px] rounded-xl text-[12px] font-bold whitespace-nowrap border transition-all duration-200 active:scale-[0.96] [-webkit-tap-highlight-color:transparent] ${activeCategory === category ? 'bg-primary text-white border-primary shadow-[0_2px_6px_rgba(14,74,132,0.25)]' : 'bg-white text-[#334155] border-[#cbd5e1]'}`}
+                className={`flex-shrink-0 flex items-center gap-1 px-3 py-[7px] rounded-xl text-[12px] font-bold whitespace-nowrap border transition-all duration-200 active:scale-[0.96] [-webkit-tap-highlight-color:transparent] ${activeCategory === category ? 'bg-primary text-white border-primary shadow-[0_2px_6px_rgba(14,74,132,0.25)]' : 'bg-white text-slate-700 border-slate-300'}`}
               >
                 {category !== '전체' && <span className="text-[12px] leading-none">{categoryEmoji[category]}</span>}
                 {category}

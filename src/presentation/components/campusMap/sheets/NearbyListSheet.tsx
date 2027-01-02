@@ -39,7 +39,7 @@ export function NearbyListSheet<T extends { id: string; coordinates: Coordinates
       <SheetHandle
         expanded={expanded}
         onToggleExpand={onToggleExpand}
-        className="border-b border-[#f1f5f9]"
+        className="border-b border-slate-100"
       >
         <div className="flex items-baseline justify-between gap-2">
           {/* 타이틀도 눌러서 접었다 펼 수 있게 — 손잡이만 정확히 집기엔 너무 얇다 */}
@@ -69,7 +69,7 @@ export function NearbyListSheet<T extends { id: string; coordinates: Coordinates
             key={item.id}
             onClick={() => onSelect(item)}
             className={`w-full flex items-center gap-3 px-4 py-3 text-left active:bg-slate-50 [-webkit-tap-highlight-color:transparent] ${
-              idx > 0 ? 'border-t border-[#f1f5f9]' : ''
+              idx > 0 ? 'border-t border-slate-100' : ''
             }`}
           >
             <div className="flex-1 min-w-0">{renderLabel(item)}</div>

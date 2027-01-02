@@ -55,7 +55,7 @@ export function CampusBuildingSheet({ buildings, loading, error, origin, variant
 
     return (
       <StandardBottomSheet height="auto" maxHeight={toCssHeight(BUILDING_DETAIL_MAX_FRACTION)}>
-        <div className="flex items-center gap-3 px-4 pt-4 pb-3 border-b border-[#f1f5f9]">
+        <div className="flex items-center gap-3 px-4 pt-4 pb-3 border-b border-slate-100">
           <span className="text-2xl flex-shrink-0">{meta.emoji}</span>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-1.5">
